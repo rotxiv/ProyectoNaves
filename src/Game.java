@@ -18,7 +18,7 @@ public class Game implements Runnable {
 
     public Game() {
         Modelo jugador = new Modelo(
-            Modelo.Tipo.NAVE_USUARIO, Modelo.DireccionDisparo.ARRIBA, 375, 625, 50, 30, 10
+            Modelo.Tipo.NAVE_USUARIO, Modelo.DireccionDisparo.ARRIBA, 375, 625, 50, 30, 1
         );
         jugador.setPatronMovimiento(Modelo.Patron.LIBRE);
         pcbJugador = new PCB(jugador);
