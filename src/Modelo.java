@@ -1,6 +1,3 @@
-import java.util.HashMap;
-import java.util.Map;
-
 public class Modelo {
     public enum Tipo {
         NAVE_USUARIO, NAVE_ENEMIGA, PROYECTIL_USUARIO, PROYECTIL_ENEMIGO

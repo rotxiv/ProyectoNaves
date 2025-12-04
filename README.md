@@ -90,6 +90,11 @@ javac -d bin src/*.java
 ```bash
 java -cp bin App
 ```
+Tambien puedes usar, en la carpeta que contenga el archivo ProyectoNaves.jar.
+
+```bash
+java -jar ProyectoNaves.jar
+```
 
 ## Objetivos del Juego
 
