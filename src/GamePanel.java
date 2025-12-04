@@ -1,23 +1,28 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class GamePanel extends JPanel {
-    private Modelo naveUsuario;
+    
     private Game game;
+
+    private static final Map<Integer, Color> mapaColores = new HashMap<>();
+    static {
+        mapaColores.put(1, Color.GREEN);
+        mapaColores.put(2, Color.RED);
+        mapaColores.put(3, Color.YELLOW);
+        mapaColores.put(4, Color.BLUE);
+        mapaColores.put(5, Color.GRAY);
+    }
 
     public GamePanel(Game game) {
         this.game = game;
         setBackground(Color.BLACK);
         setPreferredSize(new Dimension(800, 500));  // tamaño del area de juego
-
-        for (Modelo modelo : game.getModelos()) {
-            if (modelo.getTipo() == Modelo.Tipo.NAVE_USUARIO) {
-                naveUsuario = modelo;
-                break;
-            }
-        }
+        
         configurarControles();
     }
 
@@ -26,7 +31,8 @@ public class GamePanel extends JPanel {
         getActionMap().put("moverIzquierda", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                naveUsuario.moverHorizontal(-20, getWidth());
+                Modelo n = game.getNaveUsuario();
+                if (n != null) n.moverHorizontal(-20, getWidth());
                 repaint();
             }
         });
@@ -35,7 +41,8 @@ public class GamePanel extends JPanel {
         getActionMap().put("moverDerecha", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                naveUsuario.moverHorizontal(20, getWidth());
+                Modelo n = game.getNaveUsuario();
+                if (n != null) n.moverHorizontal(20, getWidth());
                 repaint();
             }
         });
@@ -44,7 +51,8 @@ public class GamePanel extends JPanel {
         getActionMap().put("moverArriba", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                naveUsuario.moverVertical(-20, getWidth());
+                Modelo n = game.getNaveUsuario();
+                if (n != null) n.moverVertical(-20, getHeight());
                 repaint();
             }
         });
@@ -53,16 +61,9 @@ public class GamePanel extends JPanel {
         getActionMap().put("moverAbajo", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                naveUsuario.moverVertical(20, getWidth());
+                Modelo n = game.getNaveUsuario();
+                if (n != null) n.moverVertical(20, getHeight());
                 repaint();
-            }
-        });
-
-        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("SPACE"), "disparar");
-        getActionMap().put("disparar", new AbstractAction() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                game.agregarPCB(naveUsuario.crearProyectil());
             }
         });
     }
@@ -72,7 +73,9 @@ public class GamePanel extends JPanel {
         super.paintComponent(g);
         List<Modelo> modelos = game.getModelos();
         for (Modelo m : modelos) {
-            dibujarModelo(g, m);
+            if (m != null) {
+                dibujarModelo(g, m);
+            }
         }
 
         g.setColor(Color.WHITE);
@@ -88,22 +91,25 @@ public class GamePanel extends JPanel {
     private void dibujarModelo(Graphics g, Modelo m) {
         switch (m.getTipo()) {
             case NAVE_USUARIO:
-                g.setColor(Color.GREEN);
+                g.setColor(getColor(m.getColor()));
                 g.fillRect(m.getX(), m.getY(), m.getAncho(), m.getAlto());
                 break;
             case NAVE_ENEMIGA:
-                g.setColor(Color.RED);
+                g.setColor(getColor(m.getColor()));
                 g.fillRect(m.getX(), m.getY(), m.getAncho(), m.getAlto());
                 break;
             case PROYECTIL_USUARIO:
-                g.setColor(Color.YELLOW);
+                g.setColor(getColor(m.getColor()));
                 g.fillRect(m.getX(), m.getY(), m.getAncho(), m.getAlto());
                 break;
             case PROYECTIL_ENEMIGO:
-                g.setColor(Color.ORANGE);
+                g.setColor(getColor(m.getColor()));
                 g.fillRect(m.getX(), m.getY(), m.getAncho(), m.getAlto());
                 break;
         }
     }
 
+    public Color getColor(int color) {
+        return mapaColores.getOrDefault(color, Color.GRAY);
+    }
 }

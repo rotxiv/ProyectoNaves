@@ -13,7 +13,6 @@ public class PanelPrincipal extends JFrame {
     private GamePanel gamePanel;
     private Game game;
 
-    private JLabel mensaje; 
     private JPanel opcionesArea = new JPanel();
     private JPanel juegoArea = new JPanel();
     private JButton iniciarJuego = new JButton("Iniciar Juego");
@@ -47,7 +46,7 @@ public class PanelPrincipal extends JFrame {
         terminarJuego.setBackground(new Color(255, 51, 51));
         terminarJuego.setForeground(Color.WHITE);
         terminarJuego.setFont(new Font("Arial", Font.BOLD, 14));
-        terminarJuego.addActionListener(e -> terminarJuego());
+        terminarJuego.addActionListener(e -> terminarJuego("Juego Finalizado...!"));
         terminarJuego.setFocusable(false);
         opcionesArea.add(terminarJuego);
 
@@ -55,14 +54,14 @@ public class PanelPrincipal extends JFrame {
         add(juegoArea);
     }
 
-    private void terminarJuego() {
+    private void terminarJuego(String mensajeFinal) {
         if (game != null) {
             game.stop();
             game = null;
         }
 
         juegoArea.removeAll();
-        mensaje = new JLabel("Juego terminado", SwingConstants.CENTER);
+        JLabel mensaje = new JLabel(mensajeFinal, SwingConstants.CENTER);
         mensaje.setFont(new Font("Arial", Font.BOLD, 24));
         mensaje.setForeground(Color.RED);
         juegoArea.add(mensaje, BorderLayout.CENTER);
@@ -72,6 +71,7 @@ public class PanelPrincipal extends JFrame {
 
     private void iniciarJuego() {
         game = new Game();
+        game.setGameListener(mensaje -> terminarJuego(mensaje));
         gamePanel = new GamePanel(game);
         juegoArea.removeAll();
         juegoArea.setLayout(new BorderLayout());
